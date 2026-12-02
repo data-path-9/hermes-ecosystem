@@ -1259,3 +1259,15 @@ model-provider-plugin.md § Public helpers for native Gemini reasoning
 `normalize_type_array`
 
 model-provider-plugin.md § Public helpers for native Gemini reasoning
+
+`hermes_cli.config_effective`
+
+`load_root_config`
+
+plugins/index.md § Read the root Hermes home's config
+
+`hermes_cli.config_effective`
+
+`RootConfigUnavailable`
+
+plugins/index.md § Read the root Hermes home's config
