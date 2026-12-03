@@ -78,6 +78,12 @@ developer-guide / plugins docs
 
 developer-guide / plugins docs
 
+`hermes_cli.auth_zai_kimi`
+
+`detect_cached_zai_base_url`
+
+developer-guide / plugins docs
+
 `hermes_cli.model_setup`
 
 whole module
@@ -717,6 +723,12 @@ prose in memory-provider / model-provider / terminal-environment plugin pages (t
 `hermes_cli.auth_constants`
 
 `AuthError`
+
+prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export)
+
+`plugins.memory.config_schema`
+
+whole module
 
 prose in memory-provider / model-provider / terminal-environment plugin pages (tools.environments:BaseEnvironment is the package's `__all__` re-export)
 
