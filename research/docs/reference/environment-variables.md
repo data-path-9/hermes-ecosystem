@@ -58,7 +58,7 @@ Base URL for custom endpoint (VLLM, SGLang, etc.)
 
 `HERMES_CODEX_BASE_URL`
 
-Route the `openai-codex` (ChatGPT subscription) provider through a proxy instead of the default Codex backend. Applies everywhere the credential is used: pool resolution, auxiliary/raw clients, and 401/429 credential rotation. `model.base_url` under `model.provider: openai-codex` is the secondary override when this is unset.
+Route the `openai-codex` (ChatGPT subscription) provider through a proxy instead of the default Codex backend. Applies everywhere the credential is used: pool resolution, auxiliary/raw clients, and 401/429 credential rotation. `model.base_url` under `model.provider: openai-codex` is the secondary override when this is unset; a `model.base_url` that is another provider's endpoint (for example the installer's `https://openrouter.ai/api/v1` kept after switching to Codex) is ignored with a warning and the default Codex backend is used.
 
 `LM_API_KEY`
 
@@ -1128,7 +1128,7 @@ Allow any Discord user to trigger the bot (dev only).
 
 `DISCORD_ALLOWED_ROLES`
 
-Comma-separated Discord role IDs allowed to use the bot (OR with `DISCORD_ALLOWED_USERS`). Auto-enables the Members intent. Useful when moderation teams churn — role grants propagate automatically.
+Comma-separated Discord role IDs allowed to use the bot in the originating guild (OR with `DISCORD_ALLOWED_USERS`). Auto-enables the Members intent. Role-based authorization in DMs is disabled unless `discord.dm_role_auth_guild` is set in `config.yaml`; user allowlist entries and approved Hermes pairings authorize independently.
 
 `DISCORD_ALLOWED_CHANNELS`
 
@@ -2901,6 +2901,10 @@ Ephemeral system prompt injected at API-call time (never persisted to sessions)
 `HERMES_PREFILL_MESSAGES_FILE`
 
 Path to a JSON file of ephemeral prefill messages injected at API-call time.
+
+`HERMES_PROXY_TOKEN`
+
+Pins the caller token [`hermes proxy`](/docs/user-guide/features/subscription-proxy) clients must send as their API key. Unset: the token already published in `proxy_token` is reused, or one is minted. Secret; keep it in the profile's `.env`.
 
 `HERMES_ALLOW_PRIVATE_URLS`
 
